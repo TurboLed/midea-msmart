@@ -247,6 +247,7 @@ class AirConditioner(Device):
         self._self_clean_active = None
         self._defrost_active = None
         self._outdoor_fan_speed = None
+        self._exv_angle = None
 
         self._total_energy_usage = {
             AirConditioner.EnergyDataFormat.BCD: None,
@@ -472,6 +473,7 @@ class AirConditioner(Device):
 
             self._indoor_humidity = res.humidity
             self._outdoor_fan_speed = res.outdoor_fan_speed
+            self._exv_angle = res.exv_angle
             self._defrost_active = res.defrost
 
         elif isinstance(res, Group7Response):
@@ -1454,6 +1456,10 @@ class AirConditioner(Device):
         return self._outdoor_fan_speed
 
     @property
+    def exv_angle(self) -> Optional[int]:
+        return self._exv_angle
+
+    @property
     def horizontal_louvers_angle(self) -> Optional[int]:
         return self._horizontal_louvers_angle
 
@@ -1516,6 +1522,7 @@ class AirConditioner(Device):
             "flash": self.flash,
             # Group 1 — outdoor unit performance
             "outdoor_fan_speed": self.outdoor_fan_speed,
+            "exv_angle": self.exv_angle,
             "target_compressor_frequency": self.target_compressor_frequency,
             "compressor_frequency": self.compressor_frequency,
             "compressor_current": self.compressor_current,
