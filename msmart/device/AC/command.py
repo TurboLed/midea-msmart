@@ -1340,7 +1340,7 @@ class Group5Response(Response):
         self.humidity = None
         self.defrost = None
         self.outdoor_fan_speed = None
-        self.exv_angle = None
+        self.exv_position = None
 
         self._parse(payload)
 
@@ -1350,7 +1350,7 @@ class Group5Response(Response):
 
         self.outdoor_fan_speed = 8 * payload[8]
 
-        self.exv_angle = 8 * payload[9]
+        self.exv_position = int(payload[9] * 100 / 60)
 
         self.defrost = bool(payload[10])
 

@@ -9,7 +9,7 @@ from typing import Any, Callable, Optional, cast
 import httpx
 
 from msmart.base_device import Device
-from msmart.cloud import CloudError, NetHomePlusCloud
+from msmart.cloud import CloudError, SmartHomeCloud
 from msmart.const import DEFAULT_CLOUD_REGION, DEVICE_INFO_MSG, DISCOVERY_MSG
 from msmart.lan import AuthenticationError, Security
 
@@ -220,7 +220,7 @@ class Discover:
         return None
 
     @classmethod
-    async def _get_cloud(cls) -> Optional[NetHomePlusCloud]:
+    async def _get_cloud(cls) -> Optional[SmartHomeCloud]:
         """Return a cloud connection, creating it if necessary."""
 
         # Lock should exist by now
@@ -229,7 +229,7 @@ class Discover:
         async with cls._lock:
             # Create cloud connection if nonexistent
             if cls._cloud is None:
-                cloud = NetHomePlusCloud(
+                cloud = SmartHomeCloud(
                     cls._region,
                     account=cls._account,
                     password=cls._password,
